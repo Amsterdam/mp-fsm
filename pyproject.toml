@@ -26,7 +26,3 @@ omit = [
     "tests/*"
 
 ]
-
-[tool.isort]
-profile = "black"
-overwrite_in_place = true
