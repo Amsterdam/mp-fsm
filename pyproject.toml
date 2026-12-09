@@ -11,11 +11,10 @@ requires-python = ">=3.13,<4.0"
 [dependency-groups]
 dev = [
     "anyio>=4.10.0",
-    "black>=25.1.0",
-    "isort>=7.0.0",
     "pytest>=9.0.3",
     "pytest-cov>=7.0.0",
     "pytest-mock>=3.14.1",
+    "ruff>=0.17.6",
     "ty>=0.0.89",
 ]
 
@@ -28,7 +27,3 @@ omit = [
     "tests/*"
 
 ]
-
-[tool.isort]
-profile = "black"
-overwrite_in_place = true
