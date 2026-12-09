@@ -1,5 +1,5 @@
 from abc import ABCMeta, abstractmethod
-from typing import Generic, TypeVar
+from typing import TypeVar
 
 T = TypeVar("T", bound="StateAware")
 
@@ -20,17 +20,17 @@ class StateAware:
     state: str
 
 
-class BaseGuard(Generic[T], metaclass=ABCMeta):
+class BaseGuard[T: "StateAware"](metaclass=ABCMeta):
     @abstractmethod
     async def __call__(self, obj: T) -> bool: ...
 
 
-class BaseCallback(Generic[T], metaclass=ABCMeta):
+class BaseCallback[T: "StateAware"](metaclass=ABCMeta):
     @abstractmethod
     async def __call__(self, obj: T) -> None: ...
 
 
-class BaseTransition(Generic[T], metaclass=ABCMeta):
+class BaseTransition[T: "StateAware"](metaclass=ABCMeta):
     @property
     @abstractmethod
     def from_states(self) -> list[str]: ...
@@ -52,7 +52,7 @@ class BaseTransition(Generic[T], metaclass=ABCMeta):
         return []
 
 
-class BaseStateMachine(Generic[T], metaclass=ABCMeta):
+class BaseStateMachine[T: "StateAware"](metaclass=ABCMeta):
     @property
     @abstractmethod
     def _transitions(self) -> dict[str, BaseTransition[T]]: ...
